@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Barber extends Model
 {
     protected $fillable = [
-        'user_id',
         'nama_tampilan',
         'bio',
         'foto',

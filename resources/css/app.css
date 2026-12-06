@@ -1,13 +1,37 @@
-@import 'tailwindcss';
-
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
-
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+:root {
+    --brand-dark: #2c3930;
+    --brand-primary: #3f4f44;
+    --brand-accent: #a27b5c;
+    --brand-neutral: #dcd7c9;
+    --brand-surface: #f7f6f2;
+    --brand-dark-rgb: 44 57 48;
+    --brand-primary-rgb: 63 79 68;
+    --font-sans: "Poppins", Arial, Helvetica, sans-serif;
+    --font-size-body: 1rem;
+    --font-size-page-title: 1.875rem;
+    --font-size-section-title: 1.25rem;
+    --font-size-label: 1rem;
+    --font-size-control: 1rem;
+    --font-size-helper: 0.875rem;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --green-900: var(--brand-dark);
+    --green-800: var(--brand-primary);
+    --green-700: var(--brand-dark);
+    --green-100: var(--brand-neutral);
+    --green-50: var(--brand-surface);
+    --text-main: var(--brand-dark);
+    --text-muted: var(--brand-primary);
+    --border: var(--brand-neutral);
+    --white: #ffffff;
+    --success-bg: #eaf5ed;
+    --success-text: #23613a;
+    --error-bg: #fff0ee;
+    --error-text: #a6332a;
+    --warning-bg: #fff7e6;
+    --warning-text: #805b16;
 }
 
 * {
@@ -16,45 +40,224 @@
 
 body {
     margin: 0;
-    background: #f6f7fb;
-    color: #1f2937;
-    font-family: Arial, sans-serif;
+    background: var(--green-50);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
     line-height: 1.6;
 }
 
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+.font-sans {
+    font-family: var(--font-sans);
+}
+
+a {
+    color: var(--green-800);
+}
+
+a:hover {
+    color: var(--green-900);
+}
+
 .site-header {
-    background: #111827;
+    background: var(--green-900);
 }
 
 .site-nav {
-    max-width: 1100px;
-    min-height: 68px;
-    margin: 0 auto;
-    padding: 12px 20px;
     display: flex;
+    max-width: 1280px;
+    min-height: 68px;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
+    margin: 0 auto;
+    padding: 12px 20px;
+}
+
+.nav-identity {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 18px;
 }
 
 .site-nav a {
-    color: #fff;
+    color: var(--white);
     text-decoration: none;
 }
 
-.site-nav a:hover {
-    color: #93c5fd;
+.site-nav a:hover,
+.nav-dropdown__toggle:hover {
+    color: var(--green-100);
 }
 
-.site-nav .brand {
+.brand {
+    color: var(--white);
     font-size: 20px;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-content {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
 }
 
 .nav-links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.nav-links > a,
+.nav-dropdown__toggle {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--white);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nav-links > a:hover,
+.nav-dropdown__toggle:hover,
+.nav-links > a[aria-current="page"],
+.nav-dropdown__toggle[aria-current="page"],
+.nav-dropdown__menu a[aria-current="page"] {
+    background: rgb(255 255 255 / 12%);
+    color: var(--white);
+}
+
+.nav-links > a:focus-visible,
+.nav-dropdown__toggle:focus-visible,
+.nav-toggle:focus-visible,
+.nav-logout .secondary-button:focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown__toggle {
+    font-size: 16px;
+}
+
+.nav-dropdown__menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    right: 0;
+    display: grid;
+    min-width: 190px;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 16%);
+}
+
+.nav-dropdown__menu a {
+    padding: 9px 10px;
+    border-radius: 5px;
+    color: var(--text-main);
+}
+
+.nav-dropdown__menu a:hover,
+.nav-dropdown__menu a[aria-current="page"] {
+    background: var(--green-100);
+    color: var(--green-900);
+}
+
+.site-nav [x-cloak] {
+    display: none !important;
+}
+
+.nav-logout {
+    margin-left: 8px;
+}
+
+.nav-logout .secondary-button {
+    min-height: 40px;
+    padding: 8px 14px;
+    border-color: rgb(255 255 255 / 45%);
+    background: transparent;
+    color: var(--white);
+    white-space: nowrap;
+}
+
+.nav-logout .secondary-button:hover {
+    border-color: var(--white);
+    background: rgb(255 255 255 / 12%);
+    color: var(--white);
+}
+
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--white);
+}
+
+.user-greeting {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--brand-neutral);
+    font-size: var(--font-size-helper);
+    white-space: nowrap;
+}
+
+.user-greeting strong {
+    color: var(--white);
+    font-weight: var(--font-weight-bold);
+}
+
+.user-role {
+    padding: 3px 8px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 999px;
+    color: var(--brand-neutral);
+    font-size: 12px;
+    line-height: 1.3;
 }
 
 .container {
@@ -64,8 +267,10 @@ body {
 
 .page-title {
     margin: 0 0 24px;
-    font-size: 30px;
-    line-height: 1.2;
+    color: var(--green-900);
+    font-size: var(--font-size-page-title);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25;
 }
 
 .card-grid {
@@ -77,20 +282,23 @@ body {
 .card,
 .form-card {
     padding: 22px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: 0 4px 14px rgb(15 23 42 / 5%);
+    background: var(--white);
+    box-shadow: 0 4px 14px rgb(44 57 48 / 5%);
 }
 
 .card h2 {
     margin: 0 0 8px;
-    font-size: 20px;
+    color: var(--green-900);
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.35;
 }
 
 .card p {
     margin: 8px 0;
-    color: #4b5563;
+    color: var(--text-muted);
 }
 
 .form-card {
@@ -104,7 +312,9 @@ body {
 .form-group label {
     display: block;
     margin-bottom: 6px;
-    font-weight: 600;
+    color: var(--green-900);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-semibold);
 }
 
 .form-group input,
@@ -112,11 +322,12 @@ body {
 .form-group textarea {
     display: block;
     width: 100%;
-    padding: 11px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    background: #fff;
-    color: #1f2937;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-main);
     font: inherit;
 }
 
@@ -128,57 +339,1950 @@ body {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    outline: 2px solid #93c5fd;
-    border-color: #2563eb;
+    outline: 3px solid rgb(63 79 68 / 14%);
+    border-color: var(--green-700);
+}
+
+/* Tombol */
+.primary-button,
+.secondary-button,
+.appointment-submit,
+.filter-submit,
+.filter-reset {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: var(--font-size-control);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
 }
 
 .primary-button,
-.secondary-button {
-    display: inline-block;
-    padding: 11px 16px;
-    border: 0;
-    border-radius: 7px;
-    background: #2563eb;
-    color: #fff;
-    font: inherit;
-    text-decoration: none;
-    cursor: pointer;
+.secondary-button,
+.appointment-submit,
+.filter-submit {
+    background: var(--green-800);
+    color: var(--white);
 }
 
 .primary-button:hover,
-.secondary-button:hover {
-    background: #1d4ed8;
+.secondary-button:hover,
+.appointment-submit:hover,
+.filter-submit:hover {
+    border-color: var(--green-900);
+    background: var(--green-900);
+    color: var(--white);
+}
+
+.filter-reset {
+    border-color: var(--border);
+    background: var(--white);
+    color: var(--green-900);
+}
+
+.filter-reset:hover {
+    border-color: var(--green-700);
+    background: var(--green-100);
+    color: var(--green-900);
+}
+
+.secondary-button:disabled,
+.primary-button:disabled,
+.appointment-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.services-index-page .service-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.services-index-page .service-card__actions > a,
+.services-index-page .service-card__actions > form {
+    flex: 1 1 120px;
+    min-width: 0;
+}
+
+.services-index-page .service-card__actions > form {
+    margin: 0;
+}
+
+.services-index-page .service-card__actions .secondary-button {
+    width: 100%;
+    min-height: 46px;
+    padding: 9px 12px;
+    font-size: 16px;
+    white-space: normal;
+}
+
+.services-index-page
+    .service-card__actions
+    .secondary-button:hover:not(:disabled) {
+    border-color: var(--green-700);
+    background: var(--green-700);
+}
+
+.services-index-page .service-card__actions .secondary-button:focus-visible {
+    outline: 3px solid rgb(63 79 68 / 35%);
+    outline-offset: 2px;
+}
+
+.services-index-page .service-card__actions-help,
+.barbers-index-page .barber-actions__help {
+    flex: 1 0 100%;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.barbers-index-page {
+    --green-900: var(--brand-dark);
+    --green-800: var(--brand-primary);
+    --green-700: var(--brand-dark);
+    --green-100: var(--brand-neutral);
+    --green-50: var(--brand-surface);
+    --text-main: var(--brand-dark);
+    --text-muted: var(--brand-primary);
+    --border: var(--brand-neutral);
+    font-family: var(--font-sans);
+}
+
+.barbers-index-page .page-title {
+    font-size: var(--font-size-page-title);
+}
+
+.barbers-index-page .barber-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.barbers-index-page .barber-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.barbers-index-page .barber-info h2 {
+    font-size: 20px;
+}
+
+.barbers-index-page .barber-info p {
+    font-size: 16px;
+}
+
+.barbers-index-page .barber-status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.barbers-index-page .barber-status-badge {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+}
+
+.barbers-index-page .barber-status-badge.is-active {
+    background: var(--green-100);
+    color: var(--green-900);
+}
+
+.barbers-index-page .barber-status-badge.is-inactive {
+    background: var(--green-100);
+    color: var(--text-main);
+}
+
+.barbers-index-page .barber-photo,
+.barbers-index-page .barber-photo-placeholder {
+    display: flex;
+    flex: 0 0 180px;
+    width: 180px;
+    height: 180px;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--border);
+    border-radius: 50%;
+}
+
+.barbers-index-page .barber-photo {
+    object-fit: cover;
+    background: var(--green-50);
+}
+
+.barbers-index-page .barber-photo-placeholder {
+    border-style: dashed;
+    background: var(--green-100);
+    color: var(--text-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.barbers-index-page .barber-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.barbers-index-page .barber-actions form {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+}
+
+.barbers-index-page .barber-actions .secondary-button {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.barbers-index-page .barber-actions .barber-action--edit {
+    background: var(--green-900);
+    color: #ffffff;
+}
+
+.barbers-index-page .barber-actions .barber-action--activate {
+    background: var(--green-800);
+    color: #ffffff;
+}
+
+.barbers-index-page .barber-actions .barber-action--deactivate {
+    background: var(--green-100);
+    color: var(--text-main);
+}
+
+.barbers-index-page .barber-actions .barber-action--delete {
+    background: var(--green-900);
+    color: #ffffff;
+}
+
+.barbers-index-page .barber-actions .secondary-button:hover:not(:disabled) {
+    border-color: var(--green-900);
+    filter: brightness(0.88);
+}
+
+.barbers-index-page .barber-actions .secondary-button:focus-visible {
+    outline: 3px solid var(--brand-accent);
+    outline-offset: 3px;
+}
+
+.barbers-index-page
+    .barber-actions
+    .secondary-button:disabled.barber-action--delete {
+    border-color: var(--brand-accent);
+    background: var(--green-900);
+    color: #ffffff;
+    opacity: 0.72;
+    cursor: not-allowed;
+}
+
+.barbers-index-page .barber-actions .secondary-button:disabled {
+    border-color: var(--border);
+    background: var(--green-100);
+    color: var(--text-muted);
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.barbers-index-page .barber-actions__help {
+    grid-column: 1 / -1;
+}
+
+/* Barber list palette trial: remove this block to restore the previous palette. */
+.barbers-index-page {
+    --barber-palette-dark: var(--brand-dark);
+    --barber-palette-primary: var(--brand-primary);
+    --barber-palette-accent: var(--brand-accent);
+    --barber-palette-neutral: var(--brand-neutral);
+    --green-900: var(--barber-palette-dark);
+    --green-800: var(--barber-palette-primary);
+    --green-700: var(--barber-palette-dark);
+    --green-100: var(--barber-palette-neutral);
+    --green-50: var(--brand-surface);
+    --text-main: var(--barber-palette-dark);
+    --text-muted: var(--barber-palette-primary);
+    --border: var(--barber-palette-neutral);
+    background: var(--barber-palette-neutral);
+}
+
+.barbers-index-page .site-header {
+    background: var(--barber-palette-dark);
+}
+
+.barbers-index-page .site-nav a:hover {
+    color: var(--barber-palette-neutral);
+}
+
+.barbers-index-page .site-nav a:focus-visible {
+    outline: 2px solid var(--barber-palette-accent);
+    outline-offset: 3px;
+}
+
+.barbers-index-page .barber-status-badge.is-active {
+    background: var(--barber-palette-primary);
+    color: #ffffff;
+}
+
+.barbers-index-page .barber-status-badge.is-inactive {
+    background: var(--barber-palette-neutral);
+    color: var(--barber-palette-dark);
+}
+
+.barbers-index-page .barber-actions .barber-action--edit {
+    background: var(--barber-palette-dark);
+}
+
+.barbers-index-page .barber-actions .barber-action--activate {
+    background: var(--barber-palette-primary);
+}
+
+.barbers-index-page .barber-actions .barber-action--deactivate {
+    background: var(--barber-palette-neutral);
+    color: var(--barber-palette-dark);
+}
+
+.barbers-index-page .barber-actions .barber-action--delete {
+    border: 2px solid var(--barber-palette-accent);
+    background: var(--barber-palette-dark);
+}
+
+.barbers-index-page .barber-actions .secondary-button:hover:not(:disabled) {
+    border-color: var(--barber-palette-dark);
+}
+
+.barbers-index-page .barber-actions .secondary-button:focus-visible {
+    outline-color: var(--barber-palette-accent);
+}
+
+.barbers-index-page
+    .barber-actions
+    .secondary-button:disabled.barber-action--delete {
+    border-width: 2px;
+    border-color: var(--barber-palette-accent);
+    background: var(--barber-palette-dark);
+}
+
+.barber-form-page {
+    --green-900: var(--brand-dark);
+    --green-800: var(--brand-primary);
+    --green-700: var(--brand-dark);
+    --green-100: var(--brand-neutral);
+    --green-50: var(--brand-surface);
+    --text-main: var(--brand-dark);
+    --text-muted: var(--brand-primary);
+    --border: var(--brand-neutral);
+    font-family: var(--font-sans);
+}
+
+.barber-form-page .form-card {
+    width: min(100%, 640px);
+}
+
+.barber-form-page .page-title {
+    font-size: var(--font-size-page-title);
+}
+
+.barber-form-page .form-group label,
+.barber-form-page .checkbox-group label {
+    font-size: 16px;
+}
+
+.barber-form-page .form-group input,
+.barber-form-page .form-group select,
+.barber-form-page .form-group textarea {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.barber-form-page .form-group input:focus,
+.barber-form-page .form-group select:focus,
+.barber-form-page .form-group textarea:focus {
+    outline-color: rgb(63 79 68 / 18%);
+    border-color: var(--green-700);
+}
+
+.barber-form-page .form-group small {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.barber-form-page .form-group input[type="file"]::file-selector-button {
+    min-height: 34px;
+    margin-right: 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--green-100);
+    color: var(--green-900);
+    font: inherit;
+    cursor: pointer;
+}
+
+.barber-form-page .form-group input[type="file"]::file-selector-button:hover {
+    border-color: var(--green-700);
+    background: var(--green-100);
+}
+
+.barber-form-page .barber-form__current-photo {
+    display: block;
+    width: 150px;
+    height: 150px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--green-50);
+    object-fit: cover;
+}
+
+.barber-form-page .barber-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.barber-form-page .barber-form__actions .primary-button,
+.barber-form-page .barber-form__actions .secondary-button {
+    min-height: 46px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.barber-form-page .barber-form__actions .primary-button:hover,
+.barber-form-page .barber-form__actions .secondary-button:hover {
+    border-color: var(--green-700);
+    background: var(--green-700);
+}
+
+.barber-form-page .barber-form__actions a:focus-visible,
+.barber-form-page .barber-form__actions button:focus-visible {
+    outline: 3px solid rgb(63 79 68 / 35%);
+    outline-offset: 2px;
+}
+
+.service-form-page {
+    --green-700: var(--brand-dark);
+    font-family: var(--font-sans);
+}
+
+.service-form-page .page-title {
+    font-size: var(--font-size-page-title);
+}
+
+.service-form-page .service-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.service-form-page .service-form__actions .primary-button,
+.service-form-page .service-form__actions .secondary-button {
+    min-height: 46px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.service-form-page .service-form__actions .primary-button:hover,
+.service-form-page .service-form__actions .secondary-button:hover {
+    border-color: var(--green-700);
+    background: var(--green-700);
+}
+
+.service-form-page .service-form__actions a:focus-visible,
+.service-form-page .service-form__actions button:focus-visible {
+    outline: 3px solid rgb(63 79 68 / 35%);
+    outline-offset: 2px;
+}
+
+.profile-page {
+    --green-900: var(--brand-dark);
+    --green-800: var(--brand-primary);
+    --green-700: var(--brand-dark);
+    --green-100: var(--brand-neutral);
+    --green-50: var(--brand-surface);
+    --text-main: var(--brand-dark);
+    --text-muted: var(--brand-primary);
+    --border: var(--brand-neutral);
+    font-family: var(--font-sans);
+}
+
+.profile-page .profile-page__wrap {
+    width: min(100%, 840px);
+    margin: 0 auto;
+}
+
+.profile-page .page-title {
+    font-size: var(--font-size-page-title);
+}
+
+.profile-page .profile-page__grid {
+    display: grid;
+    gap: 18px;
+}
+
+.profile-page .profile-panel {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgb(44 57 48 / 5%);
+}
+
+.profile-page .profile-section__title {
+    margin: 0;
+    color: var(--green-900);
+    font-size: var(--font-size-section-title);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.35;
+}
+
+.profile-page .profile-section__description {
+    margin: 8px 0 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-helper);
+}
+
+.profile-page .profile-avatar {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 0 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--green-50);
+    object-fit: cover;
+}
+
+.profile-page .profile-form {
+    display: grid;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.profile-page .profile-field {
+    min-width: 0;
+}
+
+.profile-page .profile-input-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--green-900);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-semibold);
+}
+
+.profile-page .profile-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text-main);
+    font: inherit;
+}
+
+.profile-page .profile-input:focus {
+    outline: 3px solid rgb(var(--brand-primary-rgb) / 18%);
+    border-color: var(--green-700);
+}
+
+.profile-page .profile-validation-error {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #f0c7c2;
+    border-radius: 8px;
+    background: var(--error-bg);
+    color: var(--error-text);
+    font-size: 14px;
+    list-style: none;
+}
+
+.profile-page .profile-validation-error li + li {
+    margin-top: 4px;
+}
+
+.profile-page .profile-form__actions,
+.profile-page .profile-delete-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-page .profile-form__actions {
+    margin-top: 2px;
+}
+
+.profile-page .profile-button,
+.profile-page .profile-cancel-button,
+.profile-page .profile-danger-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: normal;
+    line-height: 1.3;
+    text-align: center;
+    text-transform: none;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.profile-page .profile-button {
+    background: var(--green-800);
+    color: #ffffff;
+}
+
+.profile-page .profile-button:hover {
+    border-color: var(--green-700);
+    background: var(--green-700);
+}
+
+.profile-page .profile-cancel-button {
+    border-color: var(--border);
+    background: #ffffff;
+    color: var(--green-900);
+}
+
+.profile-page .profile-cancel-button:hover {
+    border-color: var(--green-700);
+    background: var(--green-100);
+}
+
+.profile-page .profile-danger-button {
+    border-color: var(--error-text);
+    background: var(--error-text);
+    color: #ffffff;
+}
+
+.profile-page .profile-danger-button:hover {
+    border-color: #852820;
+    background: #852820;
+}
+
+.profile-page .profile-button:focus-visible,
+.profile-page .profile-cancel-button:focus-visible,
+.profile-page .profile-danger-button:focus-visible,
+.profile-page .profile-inline-button:focus-visible {
+    outline: 3px solid rgb(var(--brand-primary-rgb) / 35%);
+    outline-offset: 2px;
+}
+
+.profile-page .profile-saved-message {
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid #c5dfcb;
+    border-radius: 8px;
+    background: var(--success-bg);
+    color: var(--success-text);
+    font-size: 14px;
+}
+
+.profile-page .profile-verification {
+    margin-top: 10px;
+}
+
+.profile-page .profile-verification__message {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.profile-page .profile-inline-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--green-800);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.profile-page .profile-inline-button:hover {
+    color: var(--green-700);
+}
+
+.profile-page .profile-delete-modal > .fixed.inset-0.overflow-y-auto {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    overflow-y: auto;
+    padding: 24px 16px;
+}
+
+.profile-page
+    .profile-delete-modal
+    > .fixed.inset-0.overflow-y-auto
+    > .fixed.inset-0.transform.transition-all {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+}
+
+.profile-page
+    .profile-delete-modal
+    > .fixed.inset-0.overflow-y-auto
+    > .fixed.inset-0.transform.transition-all
+    > .absolute.inset-0 {
+    background: rgb(var(--brand-dark-rgb) / 55%);
+}
+
+.profile-page
+    .profile-delete-modal
+    > .fixed.inset-0.overflow-y-auto
+    > .mb-6.bg-white.rounded-lg.overflow-hidden.shadow-xl.transform.transition-all {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 560px);
+    margin: 8vh auto 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 18px 48px rgb(var(--brand-dark-rgb) / 18%);
+}
+
+.profile-page .profile-delete-form {
+    display: grid;
+    gap: 18px;
+    padding: 24px;
+}
+
+.profile-page .profile-delete-actions {
+    justify-content: flex-end;
+}
+
+.profile-page .profile-delete-actions .profile-input {
+    width: 100%;
+}
+
+.dashboard-page .dashboard-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 5vw, 48px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--green-100) 100%);
+    box-shadow: 0 8px 24px rgb(var(--brand-dark-rgb) / 7%);
+}
+
+.dashboard-page .dashboard-card::after {
+    position: absolute;
+    top: -72px;
+    right: -52px;
+    width: 220px;
+    height: 220px;
+    border: 28px solid rgb(var(--brand-primary-rgb) / 8%);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.dashboard-page .dashboard-card__content {
+    position: relative;
+    z-index: 1;
+    max-width: 580px;
+}
+
+.dashboard-page .dashboard-card__eyebrow {
+    margin: 0 0 10px;
+    color: var(--green-800);
+    font-size: 14px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.dashboard-page .dashboard-card .page-title {
+    margin-bottom: 12px;
+}
+
+.dashboard-page .dashboard-card__description {
+    margin: 0 0 24px;
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.dashboard-page .dashboard-card__action {
+    min-height: 46px;
+}
+
+@media (max-width: 600px) {
+    .barbers-index-page .page-title {
+        font-size: var(--font-size-page-title);
+    }
+
+    .barbers-index-page .barber-card {
+        align-items: stretch;
+        flex-direction: column-reverse;
+        gap: 16px;
+    }
+
+    .barbers-index-page .barber-photo,
+    .barbers-index-page .barber-photo-placeholder {
+        flex-basis: 150px;
+        align-self: center;
+        width: 150px;
+        height: 150px;
+    }
+
+    .barbers-index-page .barber-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .barber-form-page .page-title {
+        font-size: var(--font-size-page-title);
+    }
+
+    .barber-form-page .barber-form__actions {
+        flex-direction: column;
+    }
+
+    .barber-form-page .barber-form__actions .primary-button,
+    .barber-form-page .barber-form__actions .secondary-button {
+        width: 100%;
+    }
+
+    .service-form-page .page-title {
+        font-size: var(--font-size-page-title);
+    }
+
+    .service-form-page .service-form__actions {
+        flex-direction: column;
+    }
+
+    .service-form-page .service-form__actions .primary-button,
+    .service-form-page .service-form__actions .secondary-button {
+        width: 100%;
+    }
+
+    .profile-page .page-title {
+        font-size: var(--font-size-page-title);
+    }
+
+    .profile-page .profile-panel {
+        padding: 18px;
+    }
+
+    .profile-page .profile-form__actions,
+    .profile-page .profile-delete-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .profile-page .profile-form__actions > *,
+    .profile-page .profile-delete-actions > * {
+        width: 100%;
+    }
+
+    .profile-page .profile-delete-modal > .fixed.inset-0.overflow-y-auto {
+        padding: 16px;
+    }
+
+    .profile-page
+        .profile-delete-modal
+        > .fixed.inset-0.overflow-y-auto
+        > .mb-6.bg-white.rounded-lg.overflow-hidden.shadow-xl.transform.transition-all {
+        margin: 6vh auto 16px;
+    }
+
+    .profile-page .profile-delete-form {
+        padding: 20px;
+    }
+
+    .dashboard-page .dashboard-card {
+        padding: 24px 20px;
+    }
+
+    .dashboard-page .dashboard-card::after {
+        top: -94px;
+        right: -112px;
+    }
+
+    .dashboard-page .dashboard-card__action {
+        width: 100%;
+    }
+}
+
+/* Pesan status dan validasi */
+.success-message,
+.error-message,
+.warning-message {
+    margin: 12px 0;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.success-message {
+    border-color: #c5dfcb;
+    background: var(--success-bg);
+    color: var(--success-text);
 }
 
 .error-message {
-    margin-top: 5px;
-    color: #dc2626;
-    font-size: 14px;
+    border-color: #f0c7c2;
+    background: var(--error-bg);
+    color: var(--error-text);
+}
+
+.warning-message {
+    border-color: #ead9ad;
+    background: var(--warning-bg);
+    color: var(--warning-text);
 }
 
 .empty-message {
     padding: 18px;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fff;
-    color: #4b5563;
+    background: var(--white);
+    color: var(--text-muted);
+}
+
+/* Filter reservasi */
+.appointments-index-page .appointments-index__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.appointments-index-page .appointments-index__eyebrow {
+    margin: 0 0 5px;
+    color: var(--green-700);
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.14em;
+}
+
+.appointments-index-page .appointments-index__header .page-title {
+    margin: 0;
+}
+
+.appointments-index-page .appointments-index__header .primary-button {
+    min-height: 46px;
+    white-space: nowrap;
+}
+
+.appointments-index-page .appointment-filter {
+    position: relative;
+    margin: 28px 0 22px;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--green-100) 0%, #f8faf7 100%);
+    box-shadow: 0 8px 22px rgb(var(--brand-primary-rgb) / 7%);
+}
+
+.appointments-index-page .appointment-filter::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background: var(--green-800);
+    content: "";
+}
+
+.appointments-index-page .appointment-filter__header {
+    margin-bottom: 20px;
+}
+
+.appointments-index-page .appointment-filter__eyebrow {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: var(--green-700);
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.12em;
+}
+
+.appointments-index-page .appointment-filter__header h2 {
+    margin: 0;
+    color: var(--green-900);
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.appointments-index-page .appointment-filter__header p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.appointments-index-page .appointment-filter__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.appointments-index-page .filter-field {
+    min-width: 0;
+}
+
+.appointments-index-page .filter-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--green-900);
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+}
+
+.appointments-index-page .filter-field input,
+.appointments-index-page .filter-field select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-main);
+    font: inherit;
+}
+
+.appointments-index-page .filter-field input:focus,
+.appointments-index-page .filter-field select:focus {
+    outline: 3px solid rgb(var(--brand-primary-rgb) / 14%);
+    border-color: var(--green-700);
+}
+
+.appointments-index-page .appointment-filter__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
 }
 
 .pagination {
     margin-top: 24px;
 }
 
-@media (max-width: 600px) {
+/* Kartu reservasi dan foto barber */
+.appointments-index-page .appointment-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 16px;
+}
+
+.appointments-index-page .appointment-card__content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.appointments-index-page .appointment-card__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.appointments-index-page .appointment-status {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--green-100);
+    color: var(--green-900);
+    font-size: 13px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+}
+
+.appointments-index-page .appointment-status--pending {
+    border-color: #ead9ad;
+    background: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.appointments-index-page .appointment-status--confirmed,
+.appointments-index-page .appointment-status--completed {
+    border-color: #c5dfcb;
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.appointments-index-page .appointment-status--cancelled {
+    border-color: #f0c7c2;
+    background: var(--error-bg);
+    color: var(--error-text);
+}
+
+.appointments-index-page .appointment-card__barber {
+    display: flex;
+    flex: 0 0 180px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 4px 0 0;
+    text-align: center;
+}
+
+.appointments-index-page .appointment-card__barber-photo,
+.appointments-index-page .appointment-card__barber-placeholder {
+    display: block;
+    width: 180px;
+    height: 180px;
+    border: 3px solid var(--border);
+    border-radius: 50%;
+}
+
+.appointments-index-page .appointment-card__barber-photo {
+    object-fit: cover;
+    background: var(--green-50);
+}
+
+.appointments-index-page .appointment-card__barber-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    border-style: dashed;
+    background: var(--green-50);
+    color: var(--text-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.appointments-index-page .appointment-card__barber-label {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.appointments-index-page .appointment-card__barber strong {
+    color: var(--green-900);
+}
+
+/* Halaman buat reservasi */
+.appointment-create {
+    width: min(100%, 720px);
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 10px 30px rgb(var(--brand-dark-rgb) / 8%);
+}
+
+.appointment-create__header {
+    margin: -28px -28px 24px;
+    padding: 24px 28px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(135deg, var(--green-900), var(--green-800));
+}
+
+.appointment-create__eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--green-100);
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.12em;
+}
+
+.appointment-create__header .page-title {
+    margin: 0;
+    color: var(--white);
+}
+
+.appointment-create__header p {
+    margin: 7px 0 0;
+    color: #e3efe6;
+}
+
+.appointment-create__form {
+    padding: 0;
+}
+
+.appointment-create__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.appointment-create .form-group {
+    margin-bottom: 18px;
+}
+
+.appointment-create .form-group label {
+    color: var(--green-900);
+}
+
+.appointment-create .form-group input,
+.appointment-create .form-group select,
+.appointment-create .form-group textarea {
+    min-height: 48px;
+    border-color: var(--border);
+    border-radius: 9px;
+}
+
+.appointment-create .form-group textarea {
+    min-height: 130px;
+}
+
+.appointment-create .form-group input:focus,
+.appointment-create .form-group select:focus,
+.appointment-create .form-group textarea:focus {
+    outline: 3px solid rgb(var(--brand-primary-rgb) / 14%);
+    border-color: var(--green-700);
+}
+
+.appointment-create__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid #e3ebe5;
+}
+
+.appointment-submit {
+    min-height: 46px;
+    padding: 10px 18px;
+}
+
+/* Halaman daftar harga */
+.public-pricelist-page {
+    --green-900: var(--brand-dark);
+    --green-800: var(--brand-primary);
+    --green-700: var(--brand-dark);
+    --green-100: var(--brand-neutral);
+    --green-50: var(--brand-surface);
+    --text-main: var(--brand-dark);
+    --text-muted: var(--brand-primary);
+    --border: var(--brand-neutral);
+    font-family: var(--font-sans);
+}
+
+.public-pricelist-page .public-pricelist {
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--green-50);
+}
+
+.public-pricelist-page .public-pricelist__header {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.public-pricelist-page .public-pricelist__eyebrow {
+    color: var(--green-700);
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.18em;
+}
+
+.public-pricelist-page .public-pricelist__header h1 {
+    margin: 6px 0 8px;
+    color: var(--green-900);
+    font-family: inherit;
+    font-size: var(--font-size-page-title);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.public-pricelist-page .public-pricelist__header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.public-pricelist-page .public-pricelist__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.public-pricelist-page .public-service-card {
+    display: flex;
+    min-width: 0;
+    min-height: 220px;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 5px 18px rgb(var(--brand-dark-rgb) / 6%);
+}
+
+.public-pricelist-page .public-service-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.public-pricelist-page .public-service-card h2 {
+    margin: 0;
+    color: var(--green-800);
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.public-pricelist-page .public-service-card__price {
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--green-100);
+    color: var(--green-800);
+    font-size: 14px;
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+}
+
+.public-pricelist-page .public-service-card__description {
+    flex: 1;
+    margin: 16px 0;
+    color: var(--text-main);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.public-pricelist-page .public-service-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.public-pricelist-page .public-service-card__button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    min-width: 160px;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid var(--green-800);
+    border-radius: 8px;
+    background: var(--green-800);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.public-pricelist-page .public-service-card__button:hover {
+    border-color: var(--green-700);
+    background: var(--green-700);
+    color: var(--white);
+}
+
+.public-pricelist-page .public-pricelist__action {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.public-pricelist-page .primary-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+}
+
+.public-pricelist-page .public-pricelist__action .primary-button {
+    min-width: 220px;
+}
+
+.public-pricelist-page .primary-button:hover {
+    border-color: var(--green-700);
+    background: var(--green-700);
+}
+
+.public-pricelist-page a:focus-visible {
+    outline: 3px solid rgb(var(--brand-primary-rgb) / 35%);
+    outline-offset: 3px;
+}
+
+/* Login dan autentikasi */
+.auth-page {
+    --green-700: var(--brand-dark);
+    font-family: var(--font-sans);
+}
+
+.auth-page .page-title {
+    font-size: var(--font-size-page-title);
+}
+
+.auth-page .form-group label {
+    font-size: 16px;
+}
+
+.auth-page .form-group input {
+    font-size: 16px;
+}
+
+.auth-page .primary-button {
+    min-height: 46px;
+}
+
+.auth-page .primary-button:hover {
+    border-color: var(--green-700);
+    background: var(--green-700);
+}
+
+.auth-page .primary-button:focus-visible,
+.auth-page a:focus-visible {
+    outline: 3px solid rgb(var(--brand-primary-rgb) / 35%);
+    outline-offset: 3px;
+}
+
+.auth-card {
+    width: min(100%, 480px);
+    margin: 40px auto;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 4px 14px rgb(var(--brand-dark-rgb) / 7%);
+}
+
+.auth-card .page-title {
+    margin-bottom: 24px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 20px;
+}
+
+.checkbox-group input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--green-800);
+}
+
+.auth-footer {
+    margin: 20px 0 0;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.auth-footer a {
+    color: var(--green-800);
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    color: var(--green-900);
+    text-decoration: underline;
+}
+
+/* Responsif */
+@media (max-width: 800px) {
+    .appointments-index-page .appointment-filter__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .appointments-index-page .appointment-card {
+        gap: 18px;
+    }
+
+    .appointments-index-page .appointment-card__barber {
+        flex-basis: 150px;
+    }
+
+    .appointments-index-page .appointment-card__barber-photo,
+    .appointments-index-page .appointment-card__barber-placeholder {
+        width: 150px;
+        height: 150px;
+    }
+
+    .public-pricelist-page .public-pricelist__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
     .site-nav {
-        align-items: flex-start;
-        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+
+    .nav-identity {
+        flex: 1;
         gap: 10px;
     }
 
-    .nav-links {
-        gap: 16px;
+    .user-greeting {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
+    .user-greeting strong {
+        max-width: 110px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .nav-content {
+        display: none;
+        width: 100%;
+        flex: 0 0 100%;
+        align-items: stretch;
+        padding-top: 8px;
+    }
+
+    .nav-content.is-open {
+        display: flex;
+    }
+
+    .nav-links {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .nav-links > a,
+    .nav-dropdown__toggle {
+        width: 100%;
+        justify-content: space-between;
+        padding: 10px 12px;
+        text-align: left;
+    }
+
+    .nav-dropdown__menu {
+        position: static;
+        min-width: 0;
+        margin: 4px 0 8px;
+        box-shadow: none;
+    }
+
+    .nav-logout {
+        align-self: flex-end;
+        width: auto;
+        margin: 8px 0 0;
+    }
+
+    .nav-logout .secondary-button {
+        width: auto;
+    }
+}
+
+@media (max-width: 600px) {
     .container {
         margin-top: 24px;
+    }
+
+    .page-title {
+        font-size: 26px;
+    }
+
+    .appointments-index-page .appointment-filter {
+        padding: 20px 16px;
+    }
+
+    .appointments-index-page .appointment-filter__grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .appointments-index-page .appointment-filter__actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .appointments-index-page .filter-submit,
+    .appointments-index-page .filter-reset {
+        width: 100%;
+    }
+
+    .appointments-index-page .appointment-card {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .appointments-index-page .appointment-card__barber {
+        flex: 0 0 auto;
+        align-self: flex-end;
+        margin: 0;
+    }
+
+    .appointments-index-page .appointment-card__barber-photo,
+    .appointments-index-page .appointment-card__barber-placeholder {
+        width: 130px;
+        height: 130px;
+    }
+
+    .appointment-create {
+        padding: 18px;
+    }
+
+    .appointment-create__header {
+        margin: -18px -18px 20px;
+        padding: 20px 18px;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .appointment-create__grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .appointment-create__actions {
+        justify-content: stretch;
+    }
+
+    .appointment-submit {
+        width: 100%;
+    }
+
+    .public-pricelist-page .public-pricelist {
+        padding: 20px 12px;
+    }
+
+    .public-pricelist-page .public-service-card__header,
+    .public-pricelist-page .public-service-card__footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .public-pricelist-page .public-service-card__button {
+        width: 100%;
+    }
+
+    .public-pricelist-page .public-pricelist__action .primary-button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .auth-card {
+        margin: 24px auto;
+        padding: 22px;
+    }
+}
+
+/* Tampilan khusus halaman Buat Reservasi */
+.appointment-create-page {
+    --green-900: var(--brand-dark);
+    --green-800: var(--brand-primary);
+    --green-700: var(--brand-dark);
+    --green-100: var(--brand-neutral);
+    --green-50: var(--brand-surface);
+    --text-main: var(--brand-dark);
+    --text-muted: var(--brand-primary);
+    --border: var(--brand-neutral);
+    font-family: var(--font-sans);
+}
+
+.appointment-create-page .site-nav {
+    flex-wrap: wrap;
+}
+
+.appointment-create-page .nav-links {
+    justify-content: flex-end;
+}
+
+.appointment-create-page .appointment-create {
+    border-color: var(--border);
+    background: #ffffff;
+}
+
+.appointment-create-page .appointment-create__header {
+    background: linear-gradient(135deg, var(--green-900), var(--green-800));
+}
+
+.appointment-create-page .appointment-create__header .page-title {
+    font-size: var(--font-size-page-title);
+}
+
+.appointment-create-page .appointment-create .form-group label {
+    font-size: 16px;
+}
+
+.appointment-create-page .appointment-create .form-group input,
+.appointment-create-page .appointment-create .form-group select,
+.appointment-create-page .appointment-create .form-group textarea {
+    color: var(--text-main);
+    font-size: 16px;
+    accent-color: var(--green-800);
+}
+
+.appointment-create-page .appointment-create .form-group input:focus,
+.appointment-create-page .appointment-create .form-group select:focus,
+.appointment-create-page .appointment-create .form-group textarea:focus {
+    outline-color: rgb(var(--brand-primary-rgb) / 18%);
+    border-color: var(--green-700);
+}
+
+.appointment-create-page .appointment-submit,
+.appointment-create-page .nav-links .secondary-button {
+    min-height: 46px;
+    background: var(--green-800);
+    color: #ffffff;
+}
+
+.appointment-create-page .appointment-submit:hover,
+.appointment-create-page .nav-links .secondary-button:hover {
+    border-color: var(--green-700);
+    background: var(--green-700);
+    color: #ffffff;
+}
+
+.appointment-create-page .appointment-create .error-message {
+    border: 1px solid #f0c7c2;
+    background: var(--error-bg);
+    color: var(--error-text);
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .appointment-create-page .site-nav {
+        align-items: center;
+    }
+
+    .appointment-create-page .nav-links {
+        justify-content: flex-end;
+    }
+
+    .appointment-create-page .appointment-create__header .page-title {
+        font-size: var(--font-size-page-title);
+    }
+}
+
+/* Tampilan khusus halaman Daftar Reservasi */
+.appointments-index-page {
+    --green-900: var(--brand-dark);
+    --green-800: var(--brand-primary);
+    --green-700: var(--brand-dark);
+    --green-100: var(--brand-neutral);
+    --green-50: var(--brand-surface);
+    --text-main: var(--brand-dark);
+    --text-muted: var(--brand-primary);
+    --border: var(--brand-neutral);
+    font-family: var(--font-sans);
+}
+
+.appointments-index-page .page-title {
+    font-size: var(--font-size-page-title);
+}
+
+.appointments-index-page .filter-field input,
+.appointments-index-page .filter-field select,
+.appointments-index-page .appointment-card__content input,
+.appointments-index-page .appointment-card__content select {
+    min-height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 16px;
+    accent-color: var(--green-800);
+}
+
+.appointments-index-page .filter-field input:focus,
+.appointments-index-page .filter-field select:focus,
+.appointments-index-page .appointment-card__content input:focus,
+.appointments-index-page .appointment-card__content select:focus {
+    outline: 3px solid rgb(var(--brand-primary-rgb) / 18%);
+    border-color: var(--green-700);
+}
+
+.appointments-index-page .appointment-card__content h2 {
+    font-size: 20px;
+}
+
+.appointments-index-page .appointment-card__content p {
+    font-size: 16px;
+}
+
+.appointments-index-page .appointment-card__action-form {
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.appointments-index-page .appointment-card__status-form,
+.appointments-index-page .appointment-card__reschedule-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    align-items: end;
+}
+
+.appointments-index-page .appointment-card__simple-action {
+    display: flex;
+    align-items: center;
+}
+
+.appointments-index-page .appointment-card__form-field {
+    min-width: 0;
+}
+
+.appointments-index-page .appointment-card__form-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--green-900);
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+}
+
+.appointments-index-page .appointment-card__form-field input,
+.appointments-index-page .appointment-card__form-field select {
+    width: 100%;
+    padding: 9px 12px;
+    font-family: inherit;
+}
+
+.appointments-index-page .appointment-card__status-form .secondary-button,
+.appointments-index-page .appointment-card__reschedule-form .secondary-button {
+    width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.appointments-index-page .appointment-card__simple-action .secondary-button {
+    min-width: 180px;
+    white-space: nowrap;
+}
+
+.appointments-index-page .appointment-card__form-field .error-message {
+    margin-bottom: 0;
+}
+
+.appointments-index-page .primary-button,
+.appointments-index-page .filter-submit,
+.appointments-index-page .filter-reset,
+.appointments-index-page .appointment-card .secondary-button {
+    min-height: 46px;
+    padding: 10px 16px;
+    border: 1px solid var(--green-800);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+}
+
+.appointments-index-page .primary-button,
+.appointments-index-page .filter-submit,
+.appointments-index-page .appointment-card .secondary-button {
+    background: var(--green-800);
+    color: #ffffff;
+}
+
+.appointments-index-page .filter-reset {
+    border-color: var(--border);
+    background: #ffffff;
+    color: var(--green-900);
+}
+
+.appointments-index-page .primary-button:hover,
+.appointments-index-page .filter-submit:hover,
+.appointments-index-page .appointment-card .secondary-button:hover {
+    border-color: var(--green-700);
+    background: var(--green-700);
+    color: #ffffff;
+}
+
+.appointments-index-page .filter-reset:hover {
+    border-color: var(--green-700);
+    background: var(--green-100);
+    color: var(--green-900);
+}
+
+@media (max-width: 600px) {
+    .appointments-index-page .appointments-index__header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .appointments-index-page .appointments-index__header .primary-button {
+        width: 100%;
+    }
+
+    .appointments-index-page .appointment-card__status-form,
+    .appointments-index-page .appointment-card__reschedule-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .appointments-index-page .appointment-filter__actions > *,
+    .appointments-index-page .appointment-card .primary-button {
+        width: 100%;
+    }
+
+    .appointments-index-page .appointment-card__action-form .secondary-button {
+        width: 100%;
+    }
+
+    .appointments-index-page .appointment-card__barber {
+        align-self: center;
     }
 }

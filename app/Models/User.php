@@ -60,4 +60,19 @@ public function appointments(): HasMany
     return $this->hasMany(Appointment::class, 'customer_id');
 }
 
+public function isAdmin(): bool
+{
+    return $this->role === 'admin';
+}
+
+public function isBarber(): bool
+{
+    return $this->role === 'barber';
+}
+
+public function isCustomer(): bool
+{
+    return $this->role === 'customer';
+}
+
 }

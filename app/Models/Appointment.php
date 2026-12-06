@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Appointment extends Model
 {
+    public const STATUSES = [
+    'pending',
+    'confirmed',
+    'completed',
+    'cancelled',
+];
+
     protected $fillable = [
         'customer_id',
         'barber_id',

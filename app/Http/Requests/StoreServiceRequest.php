@@ -2,32 +2,24 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreServiceRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        // Akses admin sudah dibatasi oleh middleware pada route.
+        return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
-{
-    return [
-        'nama' => 'required|string|max:100',
-        'deskripsi' => 'nullable|string',
-        'durasi_menit' => 'required|integer|min:1',
-        'harga' => 'required|numeric|min:0',
-        'aktif' => 'nullable|boolean',
-    ];
-}
+    {
+        return [
+            'nama' => ['required', 'string', 'max:100'],
+            'deskripsi' => ['nullable', 'string'],
+            'durasi_menit' => ['required', 'integer', 'min:1'],
+            'harga' => ['required', 'numeric', 'min:0'],
+            'aktif' => ['nullable', 'boolean'],
+        ];
+    }
 }

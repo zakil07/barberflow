@@ -8,10 +8,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->enum('role', ['admin', 'barber', 'customer'])
-                ->default('customer');
-        });
+    Schema::table('users', function (Blueprint $table) {
+        $table->string('role')->default('customer')->after('email');
+    });
     }
 
     public function down(): void

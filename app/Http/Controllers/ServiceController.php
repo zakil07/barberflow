@@ -2,70 +2,105 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Http\Requests\StoreServiceRequest;
 use App\Models\Service;
-
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class ServiceController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-{
-    $services = Service::latest()->paginate(10);
-
-    return view('services.index', compact('services'));
-}
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-{
-    return view('services.create');
-}
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreServiceRequest $request)
-{
-    Service::create($request->validated());
-    return redirect()->route('services.index')
-        ->with('success', 'Layanan berhasil ditambahkan.');
-}
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function publicIndex(): View
     {
-        //
+        $services = Service::where('aktif', true)
+            ->orderBy('nama')
+            ->get();
+
+        return view('services.public', compact('services'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function index(): View
     {
-        //
+        $services = Service::withCount('appointments')
+            ->latest()
+            ->paginate(10);
+
+        return view('services.index', compact('services'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function create(): View
     {
-        //
+        return view('services.create');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function store(StoreServiceRequest $request): RedirectResponse
     {
-        //
+        $data = $request->validated();
+        $data['aktif'] = $request->boolean('aktif');
+
+        Service::create($data);
+
+        return redirect()
+            ->route('services.index')
+            ->with('success', 'Layanan berhasil ditambahkan.');
+    }
+
+    public function show(string $id): RedirectResponse
+    {
+        return redirect()->route('services.index');
+    }
+
+    public function edit(string $id): View
+    {
+        $service = Service::findOrFail($id);
+
+        return view('services.edit', compact('service'));
+    }
+
+    public function update(StoreServiceRequest $request, string $id): RedirectResponse
+    {
+        $service = Service::findOrFail($id);
+
+        $data = $request->validated();
+        $data['aktif'] = $request->boolean('aktif');
+
+        $service->update($data);
+
+        return redirect()
+            ->route('services.index')
+            ->with('success', 'Layanan berhasil diperbarui.');
+    }
+
+    public function toggleActive(string $id): RedirectResponse
+    {
+        $service = Service::findOrFail($id);
+        $service->update(['aktif' => ! $service->aktif]);
+
+        $message = $service->aktif
+            ? 'Layanan berhasil diaktifkan.'
+            : 'Layanan berhasil dinonaktifkan.';
+
+        return redirect()
+            ->route('services.index')
+            ->with('success', $message);
+    }
+
+    public function destroy(string $id): RedirectResponse
+    {
+        $service = Service::findOrFail($id);
+
+        if ($service->appointments()->exists()) {
+            return redirect()
+                ->route('services.index')
+                ->with(
+                    'error',
+                    'Layanan tidak dapat dihapus karena sudah memiliki riwayat reservasi. Nonaktifkan layanan sebagai gantinya.'
+                );
+        }
+
+        $service->delete();
+
+        return redirect()
+            ->route('services.index')
+            ->with('success', 'Layanan berhasil dihapus.');
     }
 }
